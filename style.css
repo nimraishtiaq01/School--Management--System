@@ -1,0 +1,155 @@
+/* ---------- Colors ---------- */
+:root {
+  --main: #4f46e5;
+  --dark: #1e1b4b;
+  --light: #f4f6fb;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: var(--light);
+}
+
+/* ---------- Login page ---------- */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #4f46e5, #9333ea);
+}
+.login-box {
+  background: white;
+  width: 400px;
+  max-width: 92%;
+  padding: 35px;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+.login-icon {
+  font-size: 50px;
+  color: var(--main);
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 240px;
+  height: 100vh;
+  background: var(--dark);
+  padding-top: 20px;
+}
+.sidebar h4 {
+  color: white;
+  text-align: center;
+  margin-bottom: 30px;
+}
+.sidebar a {
+  display: block;
+  color: #c7c9e8;
+  padding: 12px 25px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.sidebar a:hover,
+.sidebar a.active {
+  background: var(--main);
+  color: white;
+  border-radius: 0 30px 30px 0;
+}
+.sidebar a i {
+  margin-right: 10px;
+}
+
+/* ---------- Main content ---------- */
+.content {
+  margin-left: 240px;
+  padding: 25px;
+}
+.topbar {
+  background: white;
+  padding: 15px 25px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* ---------- Dashboard cards ---------- */
+.stat-card {
+  background: white;
+  padding: 22px;
+  border-radius: 15px;
+  border-left: 6px solid var(--main);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+  transition: 0.3s;
+}
+.stat-card:hover {
+  transform: translateY(-5px);
+}
+.stat-card h2 {
+  font-weight: 700;
+  margin: 0;
+}
+.stat-card i {
+  font-size: 35px;
+  opacity: 0.8;
+}
+.card-green  { border-left-color: #16a34a; }
+.card-orange { border-left-color: #f97316; }
+.card-pink   { border-left-color: #ec4899; }
+
+/* ---------- Mobile ---------- */
+.menu-btn {
+  display: none;
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 1100;
+  background: var(--main);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 4px 12px;
+  font-size: 24px;
+}
+
+@media (max-width: 768px) {
+  .menu-btn { display: block; }
+
+  .sidebar {
+    transform: translateX(-100%);
+    transition: 0.3s;
+    z-index: 1050;
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .content {
+    margin-left: 0;
+    padding: 70px 15px 25px;
+  }
+}
+/* ---------- Dark Mode ---------- */
+[data-bs-theme="dark"] body {
+  background: #111827;
+}
+[data-bs-theme="dark"] .topbar,
+[data-bs-theme="dark"] .stat-card {
+  background: #1f2937;
+  color: #e5e7eb;
+}
+[data-bs-theme="dark"] .login-box {
+  background: #1f2937;
+  color: #e5e7eb;
+}
+[data-bs-theme="dark"] .table-light {
+  --bs-table-bg: #1f2937;
+  --bs-table-color: #e5e7eb;
+  --bs-table-border-color: #374151;
+}
+[data-bs-theme="dark"] .sidebar {
+  background: #0b1020;
+}
